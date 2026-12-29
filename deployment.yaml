@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: service-demo
-          image: 360224442362.dkr.ecr.us-east-2.amazonaws.com/springboot-learning-test:develop-1-REPLACE_WITH_SHA
+          image: 360224442362.dkr.ecr.us-east-2.amazonaws.com/springboot-learning-test:develop-1-82a406e
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
