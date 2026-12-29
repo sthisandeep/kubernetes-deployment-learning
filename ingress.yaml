@@ -7,11 +7,33 @@ metadata:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: instance
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    alb.ingress.kubernetes.io/healthcheck-path: /actuator/health
 spec:
   ingressClassName: alb
   rules:
     - http:
         paths:
+          - path: /api/hello
+            pathType: Prefix
+            backend:
+              service:
+                name: service-demo
+                port:
+                  number: 80
+          - path: /api/status
+            pathType: Prefix
+            backend:
+              service:
+                name: service-demo
+                port:
+                  number: 80
+          - path: /actuator/health
+            pathType: Prefix
+            backend:
+              service:
+                name: service-demo
+                port:
+                  number: 80
           - path: /
             pathType: Prefix
             backend:
